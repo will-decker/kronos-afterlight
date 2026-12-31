@@ -1,0 +1,232 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "framesPerSetting": 240,
+  "shader": "20a6470228a2cba2",
+  "runs": [
+    {
+      "renderer": "webgpu",
+      "requested": 1,
+      "samples": [
+        1
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 3.34
+    },
+    {
+      "renderer": "webgpu",
+      "requested": 2,
+      "samples": [
+        2
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 9,
+      "medianGpuMs": 3.54
+    },
+    {
+      "renderer": "webgpu",
+      "requested": 4,
+      "samples": [
+        4
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 7.08
+    },
+    {
+      "renderer": "webgpu",
+      "requested": 8,
+      "samples": [
+        8
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 53.53,
+      "medianMs": 16.7,
+      "p95Ms": 33.3,
+      "over25ms": 29,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 32.96
+    },
+    {
+      "renderer": "webgpu",
+      "requested": "auto",
+      "samples": [
+        4
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 7.14
+    },
+    {
+      "renderer": "webgl",
+      "requested": 1,
+      "samples": [
+        1
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 1.77
+    },
+    {
+      "renderer": "webgl",
+      "requested": 2,
+      "samples": [
+        2
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 8.03
+    },
+    {
+      "renderer": "webgl",
+      "requested": 4,
+      "samples": [
+        4
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 12.05
+    },
+    {
+      "renderer": "webgl",
+      "requested": 8,
+      "samples": [
+        8
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 58.07,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "over25ms": 7,
+      "distinctGpuSamples": 9,
+      "medianGpuMs": 28.35
+    },
+    {
+      "renderer": "webgl",
+      "requested": "auto",
+      "samples": [
+        4
+      ],
+      "sizes": [
+        "1440×900"
+      ],
+      "camera": "blood",
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over25ms": 0,
+      "distinctGpuSamples": 10,
+      "medianGpuMs": 7.06
+    }
+  ],
+  "stills": {
+    "webgpu-1 vs 8x": {
+      "meanRGB": 3.12,
+      "bottom31Percent": 7.38,
+      "pixelsOver12Pct": 7.2
+    },
+    "webgpu-2 vs 8x": {
+      "meanRGB": 2.14,
+      "bottom31Percent": 5.23,
+      "pixelsOver12Pct": 3.72
+    },
+    "webgpu-4 vs 8x": {
+      "meanRGB": 1.41,
+      "bottom31Percent": 3.57,
+      "pixelsOver12Pct": 1.6
+    },
+    "webgpu-4 vs film": {
+      "meanRGB": 3.02,
+      "bottom31Percent": 4.72,
+      "pixelsOver12Pct": 2.84
+    },
+    "webgl-1 vs 8x": {
+      "meanRGB": 3.12,
+      "bottom31Percent": 7.38,
+      "pixelsOver12Pct": 7.19
+    },
+    "webgl-2 vs 8x": {
+      "meanRGB": 2.14,
+      "bottom31Percent": 5.22,
+      "pixelsOver12Pct": 3.7
+    },
+    "webgl-4 vs 8x": {
+      "meanRGB": 1.41,
+      "bottom31Percent": 3.56,
+      "pixelsOver12Pct": 1.59
+    },
+    "webgl-4 vs film": {
+      "meanRGB": 3.02,
+      "bottom31Percent": 4.72,
+      "pixelsOver12Pct": 2.84
+    },
+    "matched 4x": {
+      "meanRGB": 0.07,
+      "bottom31Percent": 0.19,
+      "pixelsOver12Pct": 0
+    }
+  },
+  "browser": "159.0.8154.113",
+  "cameraMicrosecondsPerPose": {
+    "blood": 0.18,
+    "js": 0.13
+  }
+}

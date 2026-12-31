@@ -1,0 +1,62 @@
+{
+  "gate": "tall",
+  "width": 180,
+  "height": 338,
+  "frames": 1140,
+  "studioPortrait": {
+    "from": 0,
+    "to": 132,
+    "meanLumaDifference": 8.2702,
+    "percentChangingByEightOrMore": 22.0628
+  },
+  "glassPortrait": {
+    "from": 359,
+    "to": 404,
+    "meanLumaDifference": 9.1591,
+    "percentChangingByEightOrMore": 16.3116
+  },
+  "openingPair": {
+    "from": 1,
+    "to": 2,
+    "meanLumaDifference": 0.1785,
+    "percentChangingByEightOrMore": 0.1167
+  },
+  "openingInterval": {
+    "from": 1,
+    "to": 7,
+    "meanLumaDifference": 0.6676,
+    "percentChangingByEightOrMore": 1.9855
+  },
+  "firstSecond": {
+    "from": 0,
+    "to": 59,
+    "meanLumaDifference": 5.5953,
+    "percentChangingByEightOrMore": 15.4142
+  },
+  "approach": {
+    "from": 0,
+    "to": 70,
+    "meanLumaDifference": 6.4712,
+    "percentChangingByEightOrMore": 17.9816
+  },
+  "endOfArc": {
+    "from": 162,
+    "to": 203,
+    "meanLumaDifference": 5.1047,
+    "percentChangingByEightOrMore": 13.0375
+  },
+  "consecutivePairs": 1139,
+  "leastActivePair": {
+    "from": 1,
+    "to": 2,
+    "meanLumaDifference": 0.1785,
+    "percentChangingByEightOrMore": 0.1167
+  },
+  "sixFrameIntervals": 1134,
+  "leastActiveInterval": {
+    "from": 419,
+    "to": 425,
+    "meanLumaDifference": 0.8108,
+    "percentChangingByEightOrMore": 1.6979
+  }
+}

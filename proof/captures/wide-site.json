@@ -1,0 +1,26 @@
+{
+  "file": "output/KRONOS - Walkthrough.mp4",
+  "bytes": 65698975,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "seconds": 42,
+  "picture": {
+    "frames": 2520,
+    "comparisons": 41,
+    "worstMeanAbsoluteLumaError": 2.0742,
+    "meanLumaRange": [
+      9.7137,
+      121.2999
+    ],
+    "peakStep": 5.9954,
+    "at": 2057,
+    "moved": 271
+  },
+  "audio": {
+    "samplesPerChannel": 2016000,
+    "correlation": 0.9999,
+    "integrated": -22.6,
+    "peak": -3
+  }
+}

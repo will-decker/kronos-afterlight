@@ -1,0 +1,170 @@
+/// Split body. Local coordinates follow the original lens, with the
+/// diaphragm as zero. All the minute details move with their carrier.
+namespace bloodshot.kronos
+
+priv fn orbit(angle: f32, r: f32, z: f32) -> bloodshot.Transform3D {
+    bloodshot.Transform3D.at(v(r*std.f32.cos(angle),r*std.f32.sin(angle),z)).rotated_about(v(0.0,0.0,1.0),angle)
+}
+
+priv fn ring(mut m: bloodshot.Mesh3D, inside: f32, outside: f32, front: f32, back: f32, bevel: f32) {
+    let path = Vec.with_capacity<bloodshot.Profile3D>(17)
+    for i in 0..4 {
+        let r = if i<2 { outside-bevel } else { inside+bevel }
+        let h = if i==0 || i==3 { back+bevel } else { front-bevel }
+        for j in 0..4 {
+            let a = (i.to_f32()-1.0+j.to_f32()/3.0)*std.f32.PI*0.5
+            path.push(p(r+bevel*std.f32.cos(a),h+bevel*std.f32.sin(a)))
+        }
+    }
+    let start = path[0]
+    path.push(start)
+    m.push_mesh(bloodshot.Mesh3D.lathe(path.view_of(),240),axis(0.0))
+}
+
+priv fn flutes(mut m: bloodshot.Mesh3D, r: f32, z: f32, w: f32, count: u64) {
+    let pitch = TAU/count.to_f32()
+    let tooth = bloodshot.Mesh3D.slab_segs(v(0.078,r*pitch*0.57,w),0.017,2)
+    for i in 0..count {
+        m.push_mesh(tooth,orbit(i.to_f32()*pitch,r,z))
+    }
+}
+
+priv fn forward_barrel() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    ring(mut m,2.304,3.168,2.13,1.60,0.031)
+    ring(mut m,2.167,3.127,1.60,1.02,0.03)
+    ring(mut m,2.171,3.255,1.30,0.44,0.042)
+    ring(mut m,2.168,3.115,0.49,0.20,0.026)
+    ring(mut m,2.17,2.29,1.91,1.49,0.028)
+    ring(mut m,2.266,2.32,2.16,1.54,0.012)
+    ring(mut m,3.07,3.176,2.19,2.016,0.013)
+    ring(mut m,3.17,3.211,1.86,1.765,0.006)
+    for i in 0..6 {
+        let z = 1.89 + i.to_f32()*0.041
+        ring(mut m,2.227,2.28,z+0.021,z,0.008)
+    }
+    for i in 0..4 {
+        let r = 2.336+i.to_f32()*0.032
+        ring(mut m,r,r+0.015,2.151,2.127,0.006)
+    }
+    flutes(mut m,3.25,0.87,0.76,192)
+    flutes(mut m,3.172,1.99,0.16,260)
+    m
+}
+
+priv fn lips() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    ring(mut m,2.431,2.46,2.154,2.127,0.006)
+    ring(mut m,3.012,3.042,2.156,2.127,0.007)
+    ring(mut m,3.051,3.061,2.148,2.127,0.003)
+    ring(mut m,3.142,3.18,1.717,1.673,0.008)
+    ring(mut m,3.103,3.158,1.412,1.313,0.006)
+    ring(mut m,3.106,3.129,0.402,0.375,0.005)
+    ring(mut m,2.186,2.213,1.921,1.883,0.006)
+    for i in 0..108 {
+        let phi = TAU*i.to_f32()/108.0
+        let length = if i%6==0 { 0.164 } else { 0.068 }
+        m.push_box_xform(v(0.008,0.017,length),orbit(phi,3.17,1.64-length*0.5),1.0)
+    }
+    m
+}
+
+priv fn rear_barrel() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    ring(mut m,2.16,2.98,-0.19,-1.47,0.042)
+    ring(mut m,2.98,3.114,-0.265,-0.647,0.018)
+    ring(mut m,2.97,3.197,-0.695,-1.36,0.043)
+    flutes(mut m,3.19,-1.027,0.56,142)
+    ring(mut m,2.09,2.789,-1.26,-1.94,0.027)
+    ring(mut m,2.021,2.19,-1.53,-2.01,0.023)
+    for i in 0..5 {
+        let z = -1.65-i.to_f32()*0.067
+        ring(mut m,2.77,2.87,z,z-0.042,0.008)
+    }
+    m
+}
+
+priv fn mount() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    ring(mut m,2.86,3.127,-0.238,-0.275,0.008)
+    ring(mut m,2.95,3.141,-0.625,-0.685,0.011)
+    ring(mut m,2.703,3.092,-1.39,-1.539,0.022)
+    ring(mut m,2.29,2.777,-1.839,-1.99,0.014)
+    ring(mut m,2.149,2.26,-1.93,-2.009,0.009)
+    for i in 0..12 {
+        let phi = TAU*i.to_f32()/12.0
+        m.push_beveled_box(v(0.339,0.14,0.054),0.018,1, orbit(phi,2.53,-2.012))
+    }
+    m
+}
+
+priv fn carrier() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    ring(mut m,2.184,2.846,0.121,0.064,0.012)
+    ring(mut m,2.214,2.846,-0.076,-0.146,0.013)
+    ring(mut m,2.74,3.15,0.189,-0.18,0.028)
+    ring(mut m,3.12,3.18,0.064,-0.063,0.01)
+    m
+}
+
+priv fn pins() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    ring(mut m,2.184,2.234,0.136,0.116,0.005)
+    ring(mut m,2.621,2.651,0.132,0.117,0.005)
+    ring(mut m,3.118,3.162,0.135,0.105,0.006)
+    ring(mut m,3.118,3.162,-0.095,-0.126,0.006)
+    let stud = bloodshot.Mesh3D.ring(0.026,0.066,0.32,0.007,48)
+    for i in 0..9 {
+        let phi = TAU*i.to_f32()/9.0 + 0.26
+        m.push_mesh(stud,orbit(phi,2.45,-0.003).pitch(std.f32.PI*0.5))
+    }
+    m
+}
+
+priv fn index_mark() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    let button = bloodshot.Mesh3D.sphere(0.072,2)
+    m.push_mesh(button,orbit(0.677,2.743,2.143).scaled(1.0,1.0,0.31))
+    m.push_mesh(button,orbit(0.677,3.176,1.53).scaled(0.42,1.0,1.0))
+    m.push_beveled_box(v(0.02,0.059,0.205),0.008,1,orbit(0.677,3.118,0.304))
+    m
+}
+
+// UVs follow the machined plate. Lettering lives on the object, with the
+// same perspective, shutter blur and depth of field as the brass edging.
+priv fn bezel() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    for i in 0..513 {
+        let u = i.to_f32()/512.0
+        let a = TAU*(u-0.5)
+        for j in 0..2 {
+            let r = 2.46+j.to_f32()*0.558
+            m.vertex(v(std.f32.sin(a)*r,std.f32.cos(a)*r,2.141),v(0.0,0.0,1.0),u,j.to_f32())
+        }
+        if i < 512 {
+            let h = i*2
+            m.triangle(h,h+2,h+1)
+            m.triangle(h+1,h+2,h+3)
+        }
+    }
+    m
+}
+
+priv fn enamel(mut g: bloodshot.Geometry3D) -> bloodshot.Map3D needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    let plate = bloodshot.Color2D.fill(6144u32,200u32,bloodshot.Rgba2D {r:0.014,g:0.017,b:0.021})
+    let ivory = bloodshot.Rgba2D {r:0.95,g:0.905,b:0.803}
+    let gold = bloodshot.Rgba2D {r:0.863,g:0.481,b:0.217}
+    plate.draw_text("KRONOS",bloodshot.TextRasterOptions {
+        size_px:110.0, face:ui.FACE_MEDIUM, tracking_em:0.27, x_px:3072.0, y_px:34.0, align:.Center, color:ivory
+    })?
+    plate.draw_text("90 mm    1 : 4",bloodshot.TextRasterOptions {
+        size_px:78.0, face:ui.FACE_MEDIUM, tracking_em:0.16, x_px:4340.0, y_px:54.0, align:.Center, color:ivory
+    })?
+    plate.draw_text("No. 000427",bloodshot.TextRasterOptions {
+        size_px:68.0, face:ui.FACE_MEDIUM, tracking_em:0.17, x_px:1775.0, y_px:59.0, align:.Center, color:gold
+    })?
+    plate.draw_text("6 × 7",bloodshot.TextRasterOptions {
+        size_px:73.0, face:ui.FACE_MEDIUM, tracking_em:0.17, x_px:5450.0, y_px:56.0, align:.Center, color:ivory
+    })?
+    plate.upload_srgb(mut g)?
+}

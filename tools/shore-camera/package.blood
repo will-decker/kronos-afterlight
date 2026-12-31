@@ -1,0 +1,6 @@
+Package {
+    name: "shore"
+    src: "."
+    caps: []
+    ffi: Ffi { symbols: ["dolly", "intersect"] }
+}

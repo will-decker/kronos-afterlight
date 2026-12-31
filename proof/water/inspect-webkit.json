@@ -1,0 +1,50 @@
+{
+  "direct-lens": {
+    "triangles": 346322,
+    "interim": true,
+    "hero": {
+      "rgb": 35,
+      "coat": 1523,
+      "beam": 284
+    }
+  },
+  "desktop": {
+    "opening": {
+      "rgb": 35,
+      "coat": 1523,
+      "beam": 284
+    },
+    "restored": {
+      "rgb": 35,
+      "coat": 1523,
+      "beam": 284
+    },
+    "triangles": 346322
+  },
+  "portrait": {
+    "opening": {
+      "rgb": 35,
+      "coat": 2599,
+      "beam": 220
+    },
+    "restored": {
+      "rgb": 35,
+      "coat": 2599,
+      "beam": 220
+    },
+    "triangles": 346322
+  },
+  "touch": {
+    "opening": {
+      "rgb": 35,
+      "coat": 2587,
+      "beam": 228
+    },
+    "restored": {
+      "rgb": 35,
+      "coat": 2587,
+      "beam": 228
+    },
+    "triangles": 346322
+  }
+}

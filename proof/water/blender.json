@@ -1,0 +1,71 @@
+{
+  "blender": "5.2.1 LTS",
+  "glb": "KRONOS - Mechanism.glb",
+  "sha256": "6ff6452fcd19299687c7a9f87b20dd77214a4cb50b5a45beb8cfb09a755016c2",
+  "bytes": 26273120,
+  "action": "KRONOS | Open and close",
+  "sampleRate": 60,
+  "durationSeconds": 16,
+  "sampledFrames": 961,
+  "channels": 21,
+  "meshInstances": 24,
+  "trianglesWithInstances": 859040,
+  "materials": 13,
+  "glass": [
+    {
+      "ior": 1.59,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    },
+    {
+      "ior": 1.66,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    },
+    {
+      "ior": 1.52,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    },
+    {
+      "ior": 1.68,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    },
+    {
+      "ior": 1.56,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    },
+    {
+      "ior": 1.62,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    },
+    {
+      "ior": 1.51,
+      "transmission": 1.0,
+      "coat": 0.0,
+      "volumeAbsorption": true
+    }
+  ],
+  "indexCoatWeight": 0.55,
+  "textureSizes": [
+    [
+      6144,
+      200
+    ],
+    [
+      256,
+      256
+    ]
+  ],
+  "worstPositionErrorMM": 2.0424e-05,
+  "worstRotationErrorDegrees": 2.153e-05
+}

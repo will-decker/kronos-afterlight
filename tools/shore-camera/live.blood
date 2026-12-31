@@ -1,0 +1,52 @@
+/// The same 35 m approach as film/sea.metal. The visitor moves the camera
+/// sideways and up, with a smaller motion at the focus point. Positive Y is up.
+/// The browser calls this once per displayed frame. The GPU evaluates all rays.
+namespace shore
+
+@export("dolly")
+pub fn dolly(mut data: [f32], frame: f32, horizontal: f32, elevation: f32, gate: i32) -> i32 {
+    if data.len() < 8 { return 0 }
+    let tall = gate != 0
+    let p = (frame/60.0-11.18)/8.12
+    let v = if p < 0.0 { 1.0f32 } else if p > 1.0 { 0.0f32 } else { 1.0-p }
+    let journey = 1.0 - std.f32.pow(v,2.2)
+    let dx = horizontal * (if tall { 1.02f32 } else { 1.82f32 })
+    let dy = elevation * (if tall { 0.284f32 } else { 0.354f32 })
+    let x = -7.5 * std.f32.pow(v,2.12)+dx
+    let y = 1.43 + 4.1 * std.f32.pow(v,2.85)+dy
+    let z = 73.0 - 38.0 * journey
+    let fx = 0.68 - 1.73*v + 0.68*dx - x
+    let fy = 4.93 + 0.14*v + 0.59*dy - y
+    let n = std.f32.sqrt(fx*fx + fy*fy + z*z)
+    data[0] = x
+    data[1] = y
+    data[2] = z
+    data[3] = journey
+    data[4] = fx/n
+    data[5] = fy/n
+    data[6] = -z/n
+    data[7] = (0.51 + 0.105 * journey) * (if tall { 2.18f32 } else { 1.23f32 })
+    1
+}
+
+/// Send the ray through the cursor to the still water plane, in metres.
+/// A drop stays at this point even when the camera moves. Skip the sky.
+@export("intersect")
+pub fn intersect(mut data: [f32], x: f32, y: f32) -> i32 {
+    if data.len() < 13 || data[8] <= 0.0 { return 0 }
+    let ux = (x-0.5)*data[9]
+    let uy = (y-0.5)*data[10]/data[8]
+    let fx = data[4]
+    let fy = data[5]
+    let fz = data[6]
+    let horizontal = std.f32.sqrt(fx*fx+fz*fz)
+    let dy = fy*data[7] - horizontal*uy
+    if dy >= 0.0 || horizontal < 0.001 { return 0 }
+    let t = -data[1]/dy
+    if t > 90.0 || t < 0.0 { return 0 }
+    let dx = fx*data[7] + (-fz*ux + fx*fy*uy)/horizontal
+    let dz = fz*data[7] + (fx*ux + fz*fy*uy)/horizontal
+    data[11] = data[0] + t*dx
+    data[12] = data[2] + t*dz
+    1
+}

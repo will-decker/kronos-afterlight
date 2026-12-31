@@ -1,0 +1,115 @@
+/// The seven elements of the KRONOS 90 mm in their native prescription.
+/// Geometry is reconstructed in centimetre units from the original millimetres.
+namespace bloodshot.kronos
+
+@derive(Copy)
+priv struct Element {
+    priv radius: f32
+    priv face: f32
+    priv rise: f32
+    priv back: f32
+    priv fall: f32
+    priv index: f32
+    priv dispersion: f32
+}
+
+priv fn element(i: u64) -> Element {
+    let r = [21.55f32, 19.5, 18.25, 17.30, 19.45, 17.75, 20.0]
+    let f = [33.75f32, 29.55, 24.25, 18.23, 12.72, 9.16, 3.39]
+    let a = [3.85f32, 0.52, 1.72, -0.62, 1.47, -0.73, 0.70]
+    let b = [33.02f32, 27.05, 21.90, 16.42, 11.72, 6.50, 0.96]
+    let c = [-1.10f32, 1.38, 0.15, -1.12, -0.91, 1.13, 0.11]
+    let n = [1.59f32, 1.66, 1.52, 1.68, 1.56, 1.62, 1.51]
+    let d = [0.0053f32, 0.0084, 0.0042, 0.0096, 0.005, 0.0074, 0.0041]
+    Element { radius: r[i]*0.1, face: f[i]*0.1-1.94, rise: a[i]*0.1,
+              back: b[i]*0.1-1.94, fall: c[i]*0.1, index: n[i], dispersion: d[i] }
+}
+
+priv fn sag(y: f32, radius: f32, rise: f32) -> f32 {
+    let a = std.f32.abs(rise)
+    let curvature = (radius*radius + a*a)/(2.0*a)
+    let depth = std.f32.sqrt(curvature*curvature - y*y) - curvature + a
+    if rise < 0.0 { -depth } else { depth }
+}
+
+priv fn glass_solid(d: Element) -> bloodshot.Mesh3D {
+    // Each rim has two micro-bevels. Keep the two curved faces independent.
+    let path = Vec.with_capacity<bloodshot.Profile3D>(86)
+    for j in 0..41 {
+        let r = (d.radius-0.012)*j.to_f32()/40.0
+        path.push(p(r,d.back+sag(r,d.radius,d.fall)))
+    }
+    path.push(p(d.radius-0.002,d.back+0.005))
+    path.push(p(d.radius,d.back+0.014))
+    path.push(p(d.radius,d.face-0.014))
+    path.push(p(d.radius-0.002,d.face-0.005))
+    for j in 0..41 {
+        let r = (d.radius-0.012)*(40.0-j.to_f32())/40.0
+        path.push(p(r,d.face+sag(r,d.radius,d.rise)))
+    }
+    bloodshot.Mesh3D.lathe_profile(path.view_of(), bloodshot.LatheOptions { segments: 224u32, crease_deg: 28.0 })
+}
+
+priv fn crown(d: Element, i: u64, power: f32) -> bloodshot.Material3D {
+    let green = if i%2 == 0 { v(0.097,0.021,0.029) } else { v(0.044,0.051,0.022) }
+    bloodshot.Material3D {
+        ior: d.index, albedo: v(0.98,0.997,1.0), roughness: 0.02, transmission_roughness: 0.0,
+        sigma_a: green, dispersion: d.dispersion*power, transparent_shadows: true
+    }
+}
+
+priv fn optical_cell(mut g: bloodshot.Geometry3D) -> Vec<bloodshot.MeshId> {
+    let pieces = Vec.with_capacity<bloodshot.MeshId>(7)
+    for i in 0..7 {
+        pieces.push(g.add(glass_solid(element(i))))
+    }
+    pieces
+}
+
+// The blade is formed around a circular cutting edge. As on the real
+// assembly, the leaf turns rigidly on a pin rather than morphing its outline.
+priv fn leaf() -> bloodshot.Mesh3D {
+    let path = Vec.with_capacity<bloodshot.Point2>(96)
+    for i in 0..73 {
+        let x = -1.7 + 4.05*i.to_f32()/72.0
+        path.push(bloodshot.pt2(x-2.45, std.f32.sqrt(3.8*3.8-x*x)-3.6))
+    }
+    path.push(bloodshot.pt2(0.09,-0.22))
+    path.push(bloodshot.pt2(0.14,0.13))
+    path.push(bloodshot.pt2(-0.03,0.70))
+    path.push(bloodshot.pt2(-0.37,1.22))
+    path.push(bloodshot.pt2(-0.90,1.58))
+    path.push(bloodshot.pt2(-1.90,1.73))
+    path.push(bloodshot.pt2(-2.90,1.60))
+    path.push(bloodshot.pt2(-3.45,1.33))
+    path.push(bloodshot.pt2(-3.91,0.94))
+    path.push(bloodshot.pt2(-4.18,0.45))
+    path.push(bloodshot.pt2(-4.23,0.05))
+    let blade = bloodshot.Mesh3D.extrude_polygon(path.view_of(),[], bloodshot.ExtrudeOptions {
+        depth: 0.009, bevel: 0.003
+    })
+    for pos in mut blade.positions {
+        let angle = std.f32.atan2(pos.y,pos.x+2.45)
+        let twist = if angle < -0.92 { angle+TAU } else { angle }
+        pos = v(pos.x,pos.y,pos.z+0.013-0.018*twist)
+    }
+    blade
+}
+
+priv fn blade_pose(t: f32, leaf_index: u64) -> bloodshot.Transform3D {
+    let turn = TAU*leaf_index.to_f32()/9.0 + 0.26
+    let stop = -0.030 - 0.32*glide(t,1.05,3.32) + 0.12*glide(t,4.22,6.4)
+    let hub = v(2.45*std.f32.cos(turn),2.45*std.f32.sin(turn),0.0)
+    bloodshot.Transform3D.at(hub).rotated_about(v(0.0,0.0,1.0),turn+stop)
+}
+
+priv fn axis(z: f32) -> bloodshot.Transform3D {
+    bloodshot.Transform3D.at(v(0.0,0.0,z)).pitch(std.f32.PI*0.5)
+}
+
+priv fn spacing(t: f32, i: u64) -> f32 {
+    let offset = 2.5-i.to_f32()
+    let gap = if i<3 { offset+0.5 } else { offset-0.5 }
+    let lag = std.f32.abs(gap)*0.055
+    gap * 1.46 * glide(t,3.44-lag,6.91-lag)
+}

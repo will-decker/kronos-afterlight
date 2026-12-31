@@ -1,0 +1,75 @@
+/// The phone gate banks the camera as the glass leaves the body. The
+/// opening truck clears a left or lower margin for native, selectable type.
+/// The projection that locates light on the glass is the same one that
+/// drives the Metal shader. No separate hand-tracked positions in the UI.
+namespace bloodshot.kronos
+
+priv fn compose(t: f32, aspect: f32) -> bloodshot.Camera3D {
+    let base = camera(t)
+    let portrait = aspect<1.0
+    let lift = glide(t,1.17,4.35)
+    let open = glide(t,3.08,5.89)
+    let enter = glide(t,8.30,10.54)
+    let drop = glide(t,9.15,11.79)
+    let sensor = if portrait {
+        2.047 + 0.93*open + 0.16*lift - 0.19*enter
+    } else {
+        1.00 + 0.408*open + 0.068*lift - 0.006*enter
+    }
+    let turn = if portrait { -53.7*(open-drop) } else { 0.0f32 }
+    let half = std.f32.tan(base.fov_y_deg*std.f32.PI/360.0)
+    let cam = bloodshot.Camera3D {
+        fov_y_deg:std.f32.atan2(half*sensor,1.0)*360.0/std.f32.PI,
+        roll_deg:base.roll_deg+turn, ..base
+    }
+    let dx = if portrait { 0.018*(1.0-lift) - 0.030*(open-enter) } else { 0.16*(1.0-lift)-0.016*(open-enter) }
+    let dy = if portrait { -0.167*(1.0-lift)-0.065*(lift-enter) } else { -0.035*(1.0-lift)-0.063*(open-enter) }
+    let .Some(pose) = cam.pin_subject(cam.target,aspect,0.5+dx,0.5+dy) else { return cam }
+    pose
+}
+
+priv fn mark(mut data:std.bytes.Bytes, optic:bloodshot.Viewfinder, at:bloodshot.V3, aspect:f32) {
+    let .Some(p) = optic.project(at,aspect) else { data.push_str("0,0"); return }
+    data.push_str("${std.json.encode(p.u)},${std.json.encode(p.v)}")
+}
+
+priv fn write_marks(aspect:f32, path:str) needs { std.sys.Fs } fails { bloodshot.Error } {
+    let data = std.bytes.Bytes.with_capacity(414720)
+    data.push_str("{\"fps\":60,\"aspect\":${std.json.encode(aspect)},\"strikes\":[")
+    for i in 0..7 {
+        if i>0 { data.push_byte(',') }
+        let tick = (6.17+(12.5-contact(i))/10.52)*60.0
+        data.push_str(std.json.encode(tick))
+    }
+    data.push_str("],\"marks\":[")
+    for frame in 0..601 {
+        if frame>0 { data.push_byte(',') }
+        let t = (frame.to_f32()+0.25)/60.0
+        let finder = compose(t,aspect).finder(aspect)
+        data.push_byte('[')
+        mark(mut data,finder,v(0.0,0.0,1.82),aspect)
+        data.push_byte(',')
+        mark(mut data,finder,v(2.04,0.0,1.82),aspect)
+        for i in 0..7 {
+            let d = element(i)
+            let z = (d.back+d.face+d.rise+d.fall)*0.5+spacing(t,i)
+            data.push_byte(',')
+            mark(mut data,finder,v(0.0,0.029*z,z),aspect)
+        }
+        data.push_byte(',')
+        mark(mut data,finder,v(0.0,-0.21982,-7.58),aspect)
+        // Three.js can move off the film's rail at any of these exposures.
+        // Export the pinhole transform so the GLB and the negative register.
+        if frame<=246 && frame%6==0 {
+            for point in [finder.eye,finder.forward,finder.right] {
+                data.push_str(",${std.json.encode(point.x)},${std.json.encode(point.y)},${std.json.encode(point.z)}")
+            }
+            data.push_str(",${std.json.encode(finder.focal)}")
+        }
+        data.push_byte(']')
+    }
+    data.push_str("]}")
+    try { std.sys.Fs.write_atomic(path,data.view_of())? } catch {
+        std.sys.IoError { .. } => fail bloodshot.err(.Io,"Cannot write lens marks")
+    }
+}

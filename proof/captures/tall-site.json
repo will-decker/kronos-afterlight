@@ -1,0 +1,26 @@
+{
+  "file": "output/KRONOS - Walkthrough - Portrait.mp4",
+  "bytes": 56392002,
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "seconds": 42,
+  "picture": {
+    "frames": 2520,
+    "comparisons": 41,
+    "worstMeanAbsoluteLumaError": 2.0531,
+    "meanLumaRange": [
+      8.0995,
+      131.6743
+    ],
+    "peakStep": 7.3808,
+    "at": 1177,
+    "moved": 262
+  },
+  "audio": {
+    "samplesPerChannel": 2016000,
+    "correlation": 0.9999,
+    "integrated": -22.6,
+    "peak": -3
+  }
+}

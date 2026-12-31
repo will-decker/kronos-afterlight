@@ -1,0 +1,131 @@
+{
+  "check": {
+    "revision": "99a90b43d3615a7c3502bd553970fe701d9d5d73",
+    "tests": 15,
+    "identical": 15,
+    "byteMatched": 15,
+    "withinBundled": 9
+  },
+  "records": [
+    {
+      "name": "blur",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "653e7bf0957f0db8bbb59c6a12eabed45e5e3f621b3be40b9b8805ec2e5ff1d2",
+      "currentHash": "653e7bf0957f0db8bbb59c6a12eabed45e5e3f621b3be40b9b8805ec2e5ff1d2",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "comp-motion",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "cbc3a27d108e256f316f54575b398f9c9e79c86792dd843aa9d56b5acf00b5c6",
+      "currentHash": "cbc3a27d108e256f316f54575b398f9c9e79c86792dd843aa9d56b5acf00b5c6",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "dark-gradient",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "c69dc6591aabf06d857b3d2d80bd0f3f0c89b2ac888a65d228ddee88021e1b8f",
+      "currentHash": "c69dc6591aabf06d857b3d2d80bd0f3f0c89b2ac888a65d228ddee88021e1b8f",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "fast-motion",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "d5860d5317c428336936ef9704f4a1026c565a2d8ad55d9a1c077424795b7664",
+      "currentHash": "d5860d5317c428336936ef9704f4a1026c565a2d8ad55d9a1c077424795b7664",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "glow",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "1d3c9c7474398fd1e71252c2d047ad929be317f359191cf17f207f2660ec85bf",
+      "currentHash": "1d3c9c7474398fd1e71252c2d047ad929be317f359191cf17f207f2660ec85bf",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "grain",
+      "bundledMatches": false,
+      "cleanCheckoutHashRGBA": "2761499db84c63b91d84e0c1f8e0bdc1d96b3df5e5d5ea65896f70ff139ca0d6",
+      "currentHash": "2761499db84c63b91d84e0c1f8e0bdc1d96b3df5e5d5ea65896f70ff139ca0d6",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "groups",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "256165e2bcbc486585521b0dfa9401e265511a7dc76667a5e3163006510771dd",
+      "currentHash": "256165e2bcbc486585521b0dfa9401e265511a7dc76667a5e3163006510771dd",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "images",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "c04a8b9ff584fef6efc543fc09b19f796f6447e0f476760990ddd877bc9608d0",
+      "currentHash": "c04a8b9ff584fef6efc543fc09b19f796f6447e0f476760990ddd877bc9608d0",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "masks",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "83134c608e6d90e88ee62b7cb0c7c63e1a8818859b089b35416bb150226f83f9",
+      "currentHash": "83134c608e6d90e88ee62b7cb0c7c63e1a8818859b089b35416bb150226f83f9",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "paths",
+      "bundledMatches": true,
+      "cleanCheckoutHashRGBA": "9f62eb1a4147426eab377a601a88a33fcc4715467df2215f45414cb90348e719",
+      "currentHash": "9f62eb1a4147426eab377a601a88a33fcc4715467df2215f45414cb90348e719",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "strokes",
+      "bundledMatches": false,
+      "cleanCheckoutHashRGBA": "f75fa7747214ca4803e2b3c1073be3c2dd6c21c2a51ee4000ed038b7a39644f5",
+      "currentHash": "f75fa7747214ca4803e2b3c1073be3c2dd6c21c2a51ee4000ed038b7a39644f5",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "text",
+      "bundledMatches": false,
+      "cleanCheckoutHashRGBA": "0a2eff099a8c2f384074872a1bc29f21c17429eea25f414a282cf09ab55b201a",
+      "currentHash": "0a2eff099a8c2f384074872a1bc29f21c17429eea25f414a282cf09ab55b201a",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "text-scaled",
+      "bundledMatches": false,
+      "cleanCheckoutHashRGBA": "439510cf26f29cd856890c55f5c078e3fbd49c9f9e37c112ecc6b459c95402d4",
+      "currentHash": "439510cf26f29cd856890c55f5c078e3fbd49c9f9e37c112ecc6b459c95402d4",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "solids",
+      "bundledMatches": false,
+      "cleanCheckoutHashRGBA": "3b4705335f015fe1b2ce5b283984b37ce3ffd47d57735a0e4296e753058e4c02",
+      "currentHash": "3b4705335f015fe1b2ce5b283984b37ce3ffd47d57735a0e4296e753058e4c02",
+      "sameFile": true,
+      "samePixels": true
+    },
+    {
+      "name": "solids-lens",
+      "bundledMatches": false,
+      "cleanCheckoutHashRGBA": "2beef4fd241006b05cffb2d06194b48e8be47b0eaa9ab54af22d541227f1b010",
+      "currentHash": "2beef4fd241006b05cffb2d06194b48e8be47b0eaa9ab54af22d541227f1b010",
+      "sameFile": true,
+      "samePixels": true
+    }
+  ]
+}

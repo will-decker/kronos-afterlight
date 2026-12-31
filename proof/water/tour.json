@@ -1,0 +1,111 @@
+{
+  "browser": "159.0.8154.113",
+  "native": false,
+  "metric": "Intervals between scene updates, excluding initial buffering. Frame error compares requested and decoded movie index, excluding posters and the 3D camera.",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 1,
+      "modes": {
+        "codecs": 1124,
+        "plate": 122,
+        "three": 899
+      },
+      "full": {
+        "updates": 2145,
+        "seconds": 36,
+        "medianMs": 16.7,
+        "p95Ms": 18.3,
+        "worstMs": 107.4,
+        "over25ms": 13,
+        "over50ms": 6
+      },
+      "opening": {
+        "updates": 310,
+        "seconds": 5.25,
+        "medianMs": 16.7,
+        "p95Ms": 18.4,
+        "worstMs": 107.4,
+        "over25ms": 6,
+        "over50ms": 2
+      },
+      "atWater": {
+        "updates": 442,
+        "seconds": 7.41,
+        "medianMs": 16.7,
+        "p95Ms": 17.9,
+        "worstMs": 76.1,
+        "over25ms": 2,
+        "over50ms": 2
+      },
+      "camera": {
+        "updates": 899,
+        "seconds": 14.95,
+        "medianMs": 16.7,
+        "p95Ms": 18.4,
+        "worstMs": 21.2,
+        "over25ms": 0,
+        "over50ms": 0
+      },
+      "decoder": {
+        "updates": 1124,
+        "exact": 1124,
+        "p95FrameError": 0,
+        "maxFrameError": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "modes": {
+        "codecs": 1131,
+        "plate": 122,
+        "three": 900
+      },
+      "full": {
+        "updates": 2153,
+        "seconds": 36,
+        "medianMs": 16.7,
+        "p95Ms": 18.4,
+        "worstMs": 75,
+        "over25ms": 13,
+        "over50ms": 3
+      },
+      "opening": {
+        "updates": 309,
+        "seconds": 5.25,
+        "medianMs": 16.7,
+        "p95Ms": 18.5,
+        "worstMs": 75,
+        "over25ms": 9,
+        "over50ms": 2
+      },
+      "atWater": {
+        "updates": 446,
+        "seconds": 7.43,
+        "medianMs": 16.7,
+        "p95Ms": 17.8,
+        "worstMs": 51.6,
+        "over25ms": 2,
+        "over50ms": 1
+      },
+      "camera": {
+        "updates": 900,
+        "seconds": 14.98,
+        "medianMs": 16.7,
+        "p95Ms": 18.7,
+        "worstMs": 21.3,
+        "over25ms": 0,
+        "over50ms": 0
+      },
+      "decoder": {
+        "updates": 1131,
+        "exact": 1130,
+        "p95FrameError": 0,
+        "maxFrameError": 1
+      }
+    }
+  ]
+}

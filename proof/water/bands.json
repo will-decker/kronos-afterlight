@@ -1,0 +1,66 @@
+{
+  "browser": "159.0.8154.113",
+  "shader": "20a6470228a2cba2",
+  "control": "ad2f059091c335f0",
+  "metric": "Milliseconds per offscreen draw, including submission and batched queue completion. No presentation or readback in timed batches.",
+  "medianLiteralMs": 24.08,
+  "medianUniformMs": 8.5675,
+  "medianPairedReductionPct": 64.1641,
+  "uniformFasterPairs": 10,
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "w": 1440,
+  "h": 900,
+  "samples": 4,
+  "format": "bgra8unorm",
+  "framesPerBatch": 20,
+  "pairs": 10,
+  "bytes": 704,
+  "elapsed": {
+    "uniform": [
+      10.33,
+      9.11,
+      9.585,
+      8.465,
+      8.4,
+      8.32,
+      8.67,
+      8.36,
+      8.705,
+      7.91
+    ],
+    "literal": [
+      27.645,
+      25.57,
+      24.685,
+      24.12,
+      23.535,
+      25.065,
+      23.5,
+      23.235,
+      24.04,
+      23.795
+    ]
+  },
+  "differences": [
+    {
+      "i": 0,
+      "meanRGB": 0,
+      "maxChannelDifference": 0,
+      "pixelsChanged": 0
+    },
+    {
+      "i": 10,
+      "meanRGB": 0,
+      "maxChannelDifference": 0,
+      "pixelsChanged": 0
+    },
+    {
+      "i": 19,
+      "meanRGB": 0,
+      "maxChannelDifference": 0,
+      "pixelsChanged": 0
+    }
+  ],
+  "errors": []
+}

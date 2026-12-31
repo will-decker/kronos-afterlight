@@ -1,0 +1,26 @@
+{
+  "file": "share/KRONOS - Bloodshot and Blood - 30s.mp4",
+  "bytes": 61058672,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "seconds": 30,
+  "picture": {
+    "frames": 1800,
+    "comparisons": 84,
+    "worstMeanAbsoluteLumaError": 2.076,
+    "meanLumaRange": [
+      9.7988,
+      113.9153
+    ],
+    "peakStep": 31.1931,
+    "at": 539,
+    "moved": 235
+  },
+  "audio": {
+    "samplesPerChannel": 1440000,
+    "correlation": 0.9977,
+    "integrated": -27.3,
+    "peak": -2.4
+  }
+}

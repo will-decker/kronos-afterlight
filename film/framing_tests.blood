@@ -1,0 +1,51 @@
+/// Both orientations use one clock and the same contact marks. A flip in
+/// projection or a target that crosses the near plane would detach a flare.
+namespace bloodshot.kronos
+
+test "KRONOS: both film gates remain orthonormal across the truck and roll" {
+    for g in 0..2 {
+        let aspect = if g==0 { 1.6f32 } else { 8.0f32/15.0 }
+        for frame in 0..1140 {
+            let t = (frame.to_f32()+0.25)/60.0
+            let finder = compose(t,aspect).finder(aspect)
+            assert finder.focal>0.0
+            assert std.f32.abs(finder.forward.length()-1.0)<0.0001
+            assert std.f32.abs(finder.right.length()-1.0)<0.0001
+            assert std.f32.abs(finder.forward.dot(finder.right))<0.0001
+        }
+    }
+}
+
+test "KRONOS: all seven projected contacts fit and stay ordered in the spectrum hold" {
+    for g in 0..2 {
+        let aspect = if g==0 { 1.6f32 } else { 8.0f32/15.0 }
+        let t = 524.25f32/60.0
+        let finder = compose(t,aspect).finder(aspect)
+        let previous = 0.0f32
+        for i in 0..7 {
+            let d = element(i)
+            let z = 0.5*(d.back+d.face+d.rise+d.fall)+spacing(t,i)
+            let .Some(spot) = finder.project(v(0.0,0.029*z,z),aspect) else {
+                assert false
+                return
+            }
+            assert spot.u>previous
+            assert spot.u<1.0 && spot.v>0.0 && spot.v<1.0
+            previous = spot.u
+        }
+    }
+}
+
+test "KRONOS: the two spectrum atlases cover the point of emission" {
+    for g in 0..2 {
+        let aspect = if g==0 { 1.6f32 } else { 8.0f32/15.0 }
+        let finder = compose(524.25/60.0,aspect).finder(aspect)
+        let .Some(origin) = finder.project(v(0.0,-0.21982,-7.58),aspect) else {
+                assert false
+                return
+            }
+        if g==0 { assert origin.u>0.65 && origin.v>0.22 }
+        if g==1 { assert origin.u>0.25 && origin.v>0.50 }
+        assert origin.u<1.0 && origin.v<1.0
+    }
+}

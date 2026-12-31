@@ -1,0 +1,63 @@
+/// Geometry and timing invariants for both editions of Afterlight.
+namespace bloodshot.kronos
+
+test "KRONOS: every polished positive and negative surface encloses a solid" {
+    for i in 0..7 {
+        let d = element(i)
+        assert d.index>1.0 && d.index<2.0
+        for j in 0..65 {
+            let r = d.radius*j.to_f32()/64.0
+            let front = d.face+sag(r,d.radius,d.rise)
+            let rear = d.back+sag(r,d.radius,d.fall)
+            assert front>rear
+        }
+    }
+}
+
+test "KRONOS: the glass stays separated and each strike lands inside its own element" {
+    for frame in 0..648 {
+        let t = frame.to_f32()/60.0
+        let nearest = 100.0f32
+        for i in 0..7 {
+            let d = element(i)
+            let centre = spacing(t,i)
+            let front = centre+d.face+(if d.rise>0.0 { d.rise } else { 0.0f32 })
+            let rear = centre+d.back+(if d.fall<0.0 { d.fall } else { 0.0f32 })
+            assert front<nearest
+            nearest = rear
+        }
+    }
+    for i in 0..7 {
+        let plane = contact(i).to_f32()
+        let time = 6.17+(12.5-plane)/10.52
+        let d = element(i)
+        let z = plane-spacing(time,i)
+        assert z<d.face+d.rise && z>d.back+d.fall
+    }
+}
+
+test "KRONOS: the shutter and atmosphere share a valid camera for all 1140 frames" {
+    for frame in 0..1140 {
+        let cam = camera((frame.to_f32()+0.25)/60.0).finder(1920.0/816.0)
+        assert cam.focal>0.0
+        assert std.f32.abs(cam.forward.dot(cam.right))<0.0001
+        assert std.f32.abs(cam.forward.length()-1.0)<0.0001
+        assert std.f32.abs(cam.right.length()-1.0)<0.0001
+    }
+}
+
+test "KRONOS: the portable rig returns exactly and every rotation has unit length" {
+    for k in 0..KEYS {
+        let t = exhibit_time(k)
+        assert t==exhibit_time(KEYS-1-k)
+        for c in 0..CHANNELS {
+            let node = channel_node(c)
+            assert node>=8 && node<=26
+            if !translates(c) {
+                let q = display_rotation(t,node)
+                let n = q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]
+                assert std.f32.abs(n-1.0)<0.0001
+            }
+        }
+    }
+}

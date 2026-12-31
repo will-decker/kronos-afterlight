@@ -1,0 +1,12 @@
+node_modules/
+dist/
+output/
+.DS_Store
+.impeccable/
+.env
+.env.*
+share/
+*.log
+.studio/
+local/
+*.zip

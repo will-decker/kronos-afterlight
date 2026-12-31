@@ -1,0 +1,26 @@
+{
+  "file": "output/KRONOS - Lens orbit.mp4",
+  "bytes": 9518039,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "seconds": 6,
+  "picture": {
+    "frames": 360,
+    "comparisons": 14,
+    "worstMeanAbsoluteLumaError": 1.8543,
+    "meanLumaRange": [
+      14.4099,
+      22.8498
+    ],
+    "peakStep": 3.0625,
+    "at": 193,
+    "moved": 271
+  },
+  "audio": {
+    "samplesPerChannel": 288000,
+    "correlation": 0.9996,
+    "integrated": -27.6,
+    "peak": -11.2
+  }
+}

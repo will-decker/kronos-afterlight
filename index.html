@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#030710" />
+    <meta
+      name="description"
+      content="Follow light through seven pieces of glass, then pull back through a working camera. An interactive KRONOS 6×7 study by Will Decker."
+    />
+    <title>KRONOS 6×7 · Through the Iris — Afterlight by Will Decker</title>
+    <meta name="author" content="Will Decker" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Through the Iris · KRONOS 6×7" />
+    <meta property="og:description" content="Turn the lens, part the glass and photograph an alpine lake. An interactive camera study by Will Decker." />
+    <meta property="og:url" content="https://kronos-afterlight.dubtek.chatgpt.site/" />
+    <meta property="og:image" content="https://kronos-afterlight.dubtek.chatgpt.site/afterlight.jpg" />
+    <meta property="og:image:alt" content="Through the Iris, a KRONOS lens with blue glass and a brass edge against the night sky." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" as="image" href="./media/wide-0.webp" media="(orientation: landscape)" />
+    <link rel="preload" as="image" href="./media/tall-0.webp" media="(orientation: portrait)" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="journey" aria-label="Through the Iris, a camera in six movements">
+      <div id="stage">
+        <picture id="poster" aria-hidden="true">
+          <source media="(orientation: portrait)" srcset="./media/tall-0.webp" />
+          <img src="./media/wide-0.webp" alt="" fetchpriority="high" />
+        </picture>
+        <canvas aria-hidden="true" id="scene"></canvas>
+        <div class="shade"></div>
+        <div id="orbit-surface" aria-hidden="true"></div>
+        <header>
+          <button class="brand" data-to="0" aria-label="KRONOS 6 by 7, return to start">
+            <img alt="" src="./mark.svg" />KRONOS<sup>6×7</sup>
+          </button>
+          <div class="tools">
+            <button id="sound" aria-pressed="false">
+              <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i
+              ><span>Sound Off</span></button
+            ><span class="divider"></span
+            ><button id="index" aria-haspopup="dialog">Index <svg class="symbol add" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+        </header>
+        <section class="chapter active" id="lens">
+          <h1>Through the Iris</h1>
+          <div class="choices">
+          <button class="play" id="play"><span class="circle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.4 21 12 6 20.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span id="play-label">Play tour</span></button>
+          <button class="inspect" aria-haspopup="dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" stroke-linejoin="round"/></svg>Inspect lens</button>
+          </div>
+        </section>
+        <button id="orbit-home" aria-label="Drag to orbit" aria-description="Use the arrow keys to turn the lens or Escape to reset." aria-keyshortcuts="ArrowLeft ArrowRight ArrowDown ArrowUp Escape">
+          <svg class="around" aria-hidden="true" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.35">
+            <path d="M9 6.1C4.5 7 2 8.7 2 11c0 3.2 6.9 5.6 16 5.6S34 14.2 34 11c0-2.3-2.5-4-7-4.9M14.2 12.7l4 3.9-4 3.9"/>
+          </svg>
+          <svg class="return" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M4.2 9a8 8 0 1 1 .1 6M4 3.5V9h5.5"/>
+          </svg>
+          <span>Drag to orbit</span>
+        </button>
+        <section class="chapter" id="spectrum" inert>
+          <h2>Split the light</h2>
+          <div class="fan-control">
+            <label for="spread">Spectrum width <output id="spread-value">100%</output></label>
+            <input type="range" id="spread" min="20" max="180" value="100" step="1" aria-label="Width of the spectrum"/>
+            <div class="marks"><span>Narrow</span><span>Wide</span></div>
+          </div>
+        </section>
+        <section class="chapter" id="shore" inert>
+          <h2>Afterlight</h2>
+          <div class="water-actions">
+            <button class="line" id="take" aria-haspopup="dialog">Take a picture <svg class="symbol shutter" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="12" r="6.1"/></svg></button>
+            <button class="shore-only" id="ripple" title="Tap the water or use the arrow keys to explore" aria-keyshortcuts="ArrowLeft ArrowRight ArrowDown ArrowUp">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+                <ellipse cx="12" cy="15" rx="10" ry="4.5"/><ellipse cx="12" cy="15" rx="5.4" ry="2.2"/>
+                <path d="M12 8.4a1.45 1.45 0 0 1-1.45-1.45C10.55 6 12 4 12 4s1.45 2 1.45 2.95A1.45 1.45 0 0 1 12 8.4z" fill="currentColor"/>
+              </svg>
+              Make ripples
+            </button>
+            <button class="shore-only" id="tide" aria-label="Pause water" title="Pause water">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="12" cy="12" r="9.8"/><path class="pause" d="M10 8.5v7m4-7v7" stroke-width="1.7"/>
+                <path class="start" d="M10 8.2v7.6l5.7-3.8z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+        <section class="chapter" id="iris" inert>
+          <h2>Nine blades</h2>
+          <p>Drag the iris to open or close the nine steel leaves.</p>
+          <label for="aperture">Aperture <output id="stop">f/8</output></label>
+          <input id="aperture" type="range" min="0" max="5" step=".01" value="2" aria-label="Aperture ring" />
+          <div class="marks">
+            <span>4</span><span>5.6</span><span>8</span><span>11</span><span>16</span><span>22</span>
+          </div>
+        </section>
+        <section class="chapter" id="glass" inert>
+          <h2>Seven elements</h2>
+          <p>Turn the focus ring to move all seven pieces of glass along the brass thread.</p>
+          <button id="rays" aria-pressed="false">Show light paths</button
+          ><label for="focus">Lens travel <output id="mm">5 mm</output></label>
+          <input
+            id="focus"
+            type="range"
+            min="0"
+            max="10"
+            step=".01"
+            value="5"
+            aria-label="Lens travel in millimetres"
+          />
+          <div class="marks">
+            <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span>
+          </div>
+        </section>
+        <section class="chapter" id="camera" inert>
+          <h2>KRONOS 6×7</h2>
+          <p>A mechanical rangefinder study<br />by Will Decker.</p>
+          <button class="line" id="study" aria-haspopup="dialog">Behind the study <svg class="symbol jump" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></button
+          ><button id="rotate" aria-description="You can also drag the camera.">Rotate view <svg class="symbol turn" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h4V4M22 8a10 10 0 1 0-.6 9"/></svg></button>
+        </section>
+        <footer>
+          <button id="next">
+            <span class="circle"
+              ><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <path
+                  d="M12 3v17m-7-7 7 7 7-7"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                /></svg></span
+            ><span id="hint">Scroll to explore</span>
+          </button>
+          <div class="ruler"><div id="ticks" aria-hidden="true"></div>
+            <input id="timeline" type="range" min="0" max="10000" value="0" aria-label="Scrub the journey" />
+          </div>
+          <button class="count" aria-haspopup="dialog" aria-labelledby="num name chapter-action">
+            <span id="num">01 / 06</span><span class="divider"></span
+            ><span id="name" aria-live="polite">The Lens</span><span id="chapter-action" hidden>Choose chapter</span>
+          </button>
+        </footer>
+      </div>
+    </main>
+    <dialog id="menu" aria-label="Chapter index">
+      <div class="row"><span>KRONOS 6×7</span><button class="close">Close <svg class="symbol cross" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+      <nav aria-label="Chapter index">
+        <button data-to="0"><small>01</small>The Lens</button>
+        <button data-to="1"><small>02</small>The Spectrum</button>
+        <button data-to="2"><small>03</small>Afterlight</button>
+        <button data-to="3"><small>04</small>The Iris</button>
+        <button data-to="4"><small>05</small>The Glass</button>
+        <button data-to="5"><small>06</small>The Camera</button>
+      </nav>
+      <div class="row">
+        <button id="tour" class="line"><span id="tour-label">Play tour</span> <svg class="symbol start-tour" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 3.5 20.3 12 5.8 20.5z"/></svg></button>
+        <button class="inspect" aria-haspopup="dialog">Inspect lens <svg class="symbol jump" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></button>
+        <button class="about" aria-haspopup="dialog">Behind the study <svg class="symbol jump" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></button>
+      </div>
+    </dialog>
+    <dialog id="notes" aria-label="Behind the study">
+      <div class="row"><span>KRONOS 6×7</span><button class="close">Close <svg class="symbol cross" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+      <h2>Behind the study</h2>
+      <p>Follow a beam through seven pieces of glass to an alpine lake. Keep scrolling and the valley slips behind the iris.</p>
+      <p>I made the film in Bloodshot and the mountain artwork with ImageGen. Three.js lets you turn the lens and work the camera. At the lake, move to change your viewpoint or tap the water to send a ripple through the reflection. The spectrum is a study of dispersion.</p>
+      <button id="open-water-study" class="line">Explore the water study <svg class="symbol jump" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></button>
+      <div id="projection">
+        <div class="row">
+          <button class="line" id="choose">Try your own shot <svg class="symbol add" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button
+          ><button id="restore" hidden>Restore lake <svg class="symbol reset" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6.5"/></svg></button>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden />
+        <small id="upload-status" role="status"
+          >Bring a photo or short film into the iris. Scroll to scrub your footage. The file stays on this device.</small
+        >
+      </div>
+      <div class="row">
+        <span>Design &amp; development<br />Will Decker</span
+        ><button data-to="3" class="line"><span id="iris-action">Try the iris</span> <svg class="symbol jump" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></button>
+      </div>
+    </dialog>
+    <dialog id="bench" aria-label="Interactive KRONOS lens" aria-describedby="instructions">
+      <div class="bench-top">
+        <div class="brand"><img alt="" src="./mark.svg" />KRONOS<sup>6×7</sup></div>
+        <button class="close">Back to film <svg class="symbol cross" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <img hidden id="still-lens" alt="Seven optical elements separated between the front and rear mounts" />
+      <p id="loading" role="status">Preparing the lens…</p>
+      <div class="bench-controls">
+        <h2>90 mm f/4</h2>
+        <div class="slide">
+          <input type="range" id="assembly" min="0" max="1000" value="0" step="1" aria-label="Lens separation"/>
+          <div><button id="assemble">Assemble</button><button id="separate">Separate</button></div>
+        </div>
+        <div class="angles">
+          <span id="instructions">Drag to rotate</span>
+          <button id="angle" aria-label="Rotate lens" title="Rotate lens"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6.2 7q2.3-1.2 5.8-1.2c5.5 0 10 2.8 10 6.2s-4.5 6.2-10 6.2S2 15.4 2 12q0-1.7 1.3-2.9M9 14.7l3.4 3.5L9 21.7" stroke-linejoin="round"/></svg></button>
+          <button id="home-angle" aria-label="Reset lens view" title="Reset view"><svg class="symbol reset" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6.5"/></svg></button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="print" aria-label="Your photograph">
+      <div class="row"><span>KRONOS 6×7</span><button class="close">Close <svg class="symbol cross" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+      <img alt="Your six by seven photograph of the ring in an alpine lake" id="negative" />
+      <div class="row"><button id="retake">Retake</button><a id="save" class="line" download="KRONOS-Afterlight.jpg">Save photo <svg class="symbol download" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+    </dialog>
+    <noscript
+      ><style>
+        #journey {
+          height: 82svh;
+        }
+        #stage {
+          height: 82svh;
+        }
+        button,
+        footer,
+        header {
+          display: none !important;
+        }
+        body {
+          text-align: center;
+          padding: 2rem;
+        }</style
+      >Through the Iris · A KRONOS 6×7 camera study by Will Decker. Enable JavaScript to explore the moving
+      lens.</noscript
+    >
+    <script type="module" src="/src/entry.ts"></script>
+  </body>
+</html>

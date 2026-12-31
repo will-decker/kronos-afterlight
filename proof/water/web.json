@@ -1,0 +1,62 @@
+{
+  "direct-lens": {
+    "triangles": 346322,
+    "interim": true,
+    "hero": {
+      "rgb": 35,
+      "coat": 1541,
+      "beam": 270
+    }
+  },
+  "lens": {
+    "opening": {
+      "rgb": 35,
+      "coat": 1541,
+      "beam": 270
+    },
+    "triangles": 346322,
+    "angle": -2.2232000000000003,
+    "returned": -2.2232000000000003
+  },
+  "lake-auto": {
+    "actual": "webgpu",
+    "camera": "blood",
+    "print": [
+      1512,
+      1412
+    ],
+    "videoBytesOnEntry": 0
+  },
+  "lake-webgl": {
+    "actual": "webgl",
+    "camera": "blood",
+    "print": [
+      1312,
+      1612
+    ],
+    "videoBytesOnEntry": 0
+  },
+  "timeline": {
+    "blend": 0.48214623150847635,
+    "film": 0.517854,
+    "iris": 0.8767673050349155,
+    "returned": true
+  },
+  "study": {
+    "mode": "webgpu",
+    "camera": "blood",
+    "alternate": "webgl",
+    "passes": 4
+  },
+  "fallback-gpu": {
+    "mode": "webgl",
+    "driver": "blood",
+    "taps": "2"
+  },
+  "fallback-plain": "plain",
+  "fallback-lite": "ready",
+  "fallback-reduced": "webgpu",
+  "fallback-js": "webgpu",
+  "fallback-missing": "webgpu",
+  "fallback-lost": "film"
+}

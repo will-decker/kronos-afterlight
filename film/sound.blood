@@ -1,0 +1,120 @@
+/// A separate stereo effects mix. Every cue has a visible cause. The quiet
+/// between the mechanical sounds and the distant water is intentional.
+namespace bloodshot.kronos
+
+// A hint of torque under the real detents. One slow draw away from the
+// viewer, a double latch, then two sleeves opening in opposite directions.
+priv fn mechanical(mut tr: audio.sfx.Track) {
+    tr.strike(bloodshot.ms(119),.Felt,291.0,104.0,0.4,-0.17,0.076)
+    tr.sweep(bloodshot.ms(844),2080.0,410.0,78.0,1.32,-0.27,0.21,0.041)
+    tr.sweep(bloodshot.ms(1450),1810.0,223.0,62.0,2.16,0.13,-0.03,0.109)
+    tr.strike(bloodshot.ms(3382),.Metal,724.0,46.0,0.61,0.02,0.051)
+    tr.strike(bloodshot.ms(3390),.Wood,292.0,66.0,0.73,-0.03,0.080)
+    tr.strike(bloodshot.ms(3438),.Felt,145.0,291.0,0.33,-0.06,0.159)
+    tr.sub_lock(bloodshot.ms(3430),112.0,51.0,725.0,0.117)
+    tr.sweep(bloodshot.ms(3440),2340.0,145.0,592.0,1.27,0.11,-0.93,0.044)
+    tr.sweep(bloodshot.ms(3900),1910.0,750.0,112.0,1.06,-0.05,0.86,0.029)
+    tr.sweep(bloodshot.ms(3660),2550.0,161.0,46.0,1.55,0.0,0.01,0.157)
+    tr.strike(bloodshot.ms(5251),.Metal,369.0,592.0,0.28,-0.23,0.029)
+    tr.strike(bloodshot.ms(5418),.Glass,2174.0,510.0,0.35,0.15,0.015)
+    tr.strike(bloodshot.ms(5707),.Glass,1424.0,784.0,0.32,-0.41,0.018)
+}
+
+// Contact times use the same velocity and planes as the expanding shaft.
+// Inharmonic short resonances imply the mass of each glass element.
+priv fn contact(i:u64) -> f64 {
+    let planes = [5.937f64,3.926,1.91,-1.735,-3.63,-5.55,-7.58]
+    planes[i]
+}
+priv fn glass_hits(mut tr: audio.sfx.Track) {
+    tr.sweep(bloodshot.ms(5980),1580.0,294.0,1578.0,1.91,-0.88,0.02,0.024)
+    tr.sweep(bloodshot.ms(6090),2450.0,83.0,402.0,2.1,-0.19,0.18,0.063)
+    for i in 0..7 {
+        let onset = (6170.0+(12.5-contact(i))*1000.0/10.52).to_u64()
+        let cell = element(i)
+        let thickness = cell.face+cell.rise-cell.back-cell.fall
+        let freq = 1147.0+623.0*std.f64.sqrt(0.154/thickness.to_f64())
+        let pan = (-0.077*contact(i)-0.134).to_f32()
+        let gain = if i==0 || i==6 { 0.077f64 } else { 0.042f64 }
+        tr.strike(bloodshot.ms(onset),.Glass,freq,670.0,0.39,pan,gain)
+        tr.brush(bloodshot.ms(onset+3),48.0,3465.0,pan,gain*0.16)
+        tr.strike(bloodshot.ms(onset+5),.Felt,freq*0.179,145.0,0.57,pan,gain*1.6)
+    }
+    tr.sweep(bloodshot.ms(7280),1780.0,1223.0,3118.0,2.15,-0.19,0.72,0.007)
+    tr.sub_lock(bloodshot.ms(8076),129.0,38.0,1035.0,0.109)
+    tr.strike(bloodshot.ms(8091),.Glass,952.0,2330.0,0.28,0.36,0.043)
+    tr.sweep(bloodshot.ms(7990),2060.0,162.0,89.0,1.8,0.22,-0.16,0.051)
+}
+
+// A wave breaking in the shallows. Turbulent body and diffusely moving
+// crests, shaped independently in each ear. No continuous noise floor.
+priv fn breaker(mut tr: audio.sfx.Track,start_ms: u64,duration_ms: u64,pan: f64,strength: f64) {
+    let base = start_ms*48
+    let count = duration_ms*48
+    let body = audio.sfx.biquad_bandpass(48000.0,221.0,0.84)
+    let edge = audio.sfx.biquad_bandpass(48000.0,1275.0,0.82)
+    let foam_l = audio.sfx.biquad_bandpass(48000.0,4621.0,1.73)
+    let foam_r = audio.sfx.biquad_bandpass(48000.0,4811.0,1.58)
+    let surge = audio.sfx.biquad_bandpass(48000.0,5.9,0.74)
+    let swell = audio.sfx.biquad_bandpass(48000.0,1.8,0.67)
+    for j in 0..count {
+        let a = 2*(base+j)
+        if a+1 >= tr.samples.len() { break }
+        let phase = j.to_f64()/count.to_f64()
+        let wave = std.f64.sin(phase*std.f64.PI)
+        let impulse = tr.white_noise()
+        let rush = surge.step(impulse)
+        let crest = swell.step(impulse)
+        let airy = 0.44+0.16*std.f64.sin(phase*15.9)+6.1*crest+2.2*rush
+        let rumble = body.step(impulse)*0.72+edge.step(impulse)*0.13*airy
+        let l = foam_l.step(tr.white_noise())
+        let r = foam_r.step(tr.white_noise())
+        let tumble = strength*wave*wave*(1.09+3.21*crest)
+        let left = (rumble+l*0.079*airy)*tumble*(0.83-pan*0.36)
+        let right = (rumble+r*0.079*airy)*tumble*(0.83+pan*0.36)
+        tr.samples[a] += left.to_f32()
+        tr.samples[a+1] += right.to_f32()
+    }
+}
+
+priv fn threshold(mut tr: audio.sfx.Track) {
+    tr.sweep(bloodshot.ms(8530),3480.0,93.0,273.0,0.91,0.03,-0.09,0.037)
+    tr.sweep(bloodshot.ms(9720),2230.0,56.0,134.0,3.7,-0.04,0.05,0.089)
+    tr.strike(bloodshot.ms(11606),.Glass,718.0,2295.0,0.23,0.02,0.027)
+    tr.sub_lock(bloodshot.ms(11650),86.0,39.0,2360.0,0.102)
+    breaker(mut tr,12000,3850,-0.83,0.020)
+    breaker(mut tr,12970,4830,0.61,0.031)
+    breaker(mut tr,15360,3480,-0.3,0.022)
+}
+
+priv fn fade(t: f32, a: f32, b: f32) -> f32 {
+    let v = ui.clamp01((t-a)/(b-a))
+    v*v*(3.0-2.0*v)
+}
+
+// Ride the very different levels of the close foley and distant shoreline.
+// All gains act on the clean 48 kHz source before mastering.
+priv fn field_level(t: f32) -> f32 {
+    if t<5.0 {
+        return 0.58+0.84*fade(t,0.39,0.88)-0.94*fade(t,2.57,3.12)+0.71*fade(t,3.86,4.96)
+    }
+    if t<11.65 { return 1.19-0.54*fade(t,7.1,7.49)+0.63*fade(t,8.2,8.69)-0.61*fade(t,9.0,9.88) }
+    let tide = 0.67+1.45*fade(t,11.67,12.89)+4.7*fade(t,12.97,13.84)+13.0*fade(t,13.54,14.68)
+    tide*(1.0-fade(t,15.86,16.91))
+}
+
+priv fn effects(field: audio.Buffer) -> audio.Buffer {
+    let tr = audio.sfx.Track.new(bloodshot.ms(DURATION_MS),48000u32)
+    mechanical(mut tr)
+    glass_hits(mut tr)
+    threshold(mut tr)
+    tr.add_early_reflections(0.091)
+    for i in 0..tr.frames() {
+        if i >= field.frames() { break }
+        let t = i.to_f32()/48000.0
+        let gain = field_level(t)
+        tr.samples[i*2] += field.samples[i*2]*gain
+        tr.samples[i*2+1] += field.samples[i*2+1]*gain
+    }
+    tr.master_clean(-21.5,-2.7)
+}

@@ -1,0 +1,547 @@
+{
+  "test": "Playwright WebKit 27.2, accelerated, fresh browsing context each time. Mean RGB from a crop inside the front element. Rows with probe include the decoded source size, GL error before read, uploaded RGBA at 45% x and 28% y, GL error after read. A black frame can still show a faint simulated reflection.",
+  "previousBitmapPath": [
+    {
+      "run": "plain-0-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-0-390",
+      "openingRGB": 0,
+      "uploads": [
+        [
+          "ImageBitmap",
+          1056,
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heldRGB": 0,
+      "rotatedRGB": 28,
+      "resetRGB": 0,
+      "videoRGB": 39,
+      "returnedRGB": 2
+    },
+    {
+      "run": "plain-1-390",
+      "openingRGB": 0,
+      "uploads": [],
+      "heldRGB": 0,
+      "rotatedRGB": 28,
+      "resetRGB": 0,
+      "videoRGB": 39,
+      "returnedRGB": 2
+    },
+    {
+      "run": "probe-1-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "ImageBitmap",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-2-390",
+      "openingRGB": 36,
+      "uploads": [],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "probe-2-390",
+      "openingRGB": 0,
+      "uploads": [
+        [
+          "ImageBitmap",
+          1056,
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heldRGB": 0,
+      "rotatedRGB": 28,
+      "resetRGB": 0,
+      "videoRGB": 39,
+      "returnedRGB": 2
+    },
+    {
+      "run": "plain-3-390",
+      "openingRGB": 0,
+      "uploads": [],
+      "heldRGB": 0,
+      "rotatedRGB": 28,
+      "resetRGB": 0,
+      "videoRGB": 39,
+      "returnedRGB": 2
+    },
+    {
+      "run": "probe-3-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "ImageBitmap",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-4-1440",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-4-1440",
+      "openingRGB": 0,
+      "uploads": [
+        [
+          "ImageBitmap",
+          2240,
+          1400,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heldRGB": 1,
+      "rotatedRGB": 19,
+      "resetRGB": 0,
+      "videoRGB": 40,
+      "returnedRGB": 3
+    },
+    {
+      "run": "plain-5-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-5-390",
+      "openingRGB": 0,
+      "uploads": [
+        [
+          "ImageBitmap",
+          1056,
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heldRGB": 0,
+      "rotatedRGB": 28,
+      "resetRGB": 0,
+      "videoRGB": 39,
+      "returnedRGB": 2
+    }
+  ],
+  "imageControl": [
+    {
+      "run": "image-0-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "image-1-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "image-2-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0
+        ]
+      ],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "image-3-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "image-4-1440",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          2240,
+          1400,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "image-5-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0
+        ]
+      ]
+    }
+  ],
+  "directImagePath": [
+    {
+      "run": "plain-0-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-0-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-1-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-1-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-2-390",
+      "openingRGB": 36,
+      "uploads": [],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "probe-2-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "plain-3-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-3-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-4-1440",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-4-1440",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          2240,
+          1400,
+          0,
+          29,
+          44,
+          66,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-5-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-5-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-6-390",
+      "openingRGB": 36,
+      "uploads": [],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "probe-6-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "plain-7-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-7-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-8-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-8-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-9-1440",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-9-1440",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          2240,
+          1400,
+          0,
+          29,
+          44,
+          66,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "run": "plain-10-390",
+      "openingRGB": 36,
+      "uploads": [],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "probe-10-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ],
+      "heldRGB": 36,
+      "rotatedRGB": 38,
+      "resetRGB": 35,
+      "videoRGB": 39,
+      "returnedRGB": 37
+    },
+    {
+      "run": "plain-11-390",
+      "openingRGB": 36,
+      "uploads": []
+    },
+    {
+      "run": "probe-11-390",
+      "openingRGB": 36,
+      "uploads": [
+        [
+          "HTMLImageElement",
+          1056,
+          1980,
+          0,
+          28,
+          73,
+          92,
+          255,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "file": "output/KRONOS - Lens to lake - Portrait.mp4",
+  "bytes": 27864349,
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "seconds": 16,
+  "picture": {
+    "frames": 960,
+    "comparisons": 31,
+    "worstMeanAbsoluteLumaError": 2.0498,
+    "meanLumaRange": [
+      8.1852,
+      130.7994
+    ],
+    "peakStep": 35.5846,
+    "at": 539,
+    "moved": 212
+  },
+  "audio": {
+    "samplesPerChannel": 768000,
+    "correlation": 0.9977,
+    "integrated": -26,
+    "peak": -2.4
+  }
+}

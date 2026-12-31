@@ -1,0 +1,562 @@
+.water-study,
+.water-study body {
+  overflow: hidden;
+}
+.water-study #journey {
+  visibility: hidden;
+}
+.water-study #stage {
+  --hair: 1px solid rgb(255 248 233 / 0.36);
+  --sun: #ffac71;
+  --rail: max(2.65svh, env(safe-area-inset-bottom));
+}
+.water-study #scene img,
+.water-study .lab-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.water-study .lab-shade {
+  background:
+    linear-gradient(180deg, #020810aa, transparent 19% 56%, #04081132 65%, #020610e8 98%),
+    radial-gradient(ellipse 48% 40% at 0% 100%, #050913cc, transparent);
+  pointer-events: none;
+}
+.water-study header,
+.water-study footer,
+.water-study .lab-tools,
+.water-study .brand,
+.water-study #meter,
+.water-study #passes,
+.water-study #lab-play {
+  display: flex;
+  align-items: center;
+}
+.water-study a {
+  color: inherit;
+  text-decoration: none;
+}
+.water-study a:hover,
+.water-study #passes button:hover {
+  color: var(--sun);
+}
+.water-study a:focus-visible,
+.water-study select:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 4px;
+}
+.water-study header {
+  top: max(2.75svh, env(safe-area-inset-top));
+}
+.water-study .brand {
+  font-size: 1.16rem;
+}
+.water-study .lab-tools {
+  gap: 1.25em;
+}
+.water-study #clear-view {
+  width: 44px;
+}
+.water-study .lab-back {
+  padding-block: 12px;
+  font-size: 0.9em;
+}
+.water-study .lab-back .symbol {
+  margin-left: 0.35em;
+}
+.water-study #meter {
+  position: absolute;
+  z-index: 2;
+  top: max(2.75svh, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(1.4em, 2vw, 3em);
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: clamp(0.78rem, 0.93vw, 1.3rem);
+}
+.water-study #meter > * {
+  display: grid;
+  margin: 0;
+  gap: 0.29em;
+  font-variant-numeric: tabular-nums;
+  font-size: inherit;
+  letter-spacing: 0.018em;
+  width: auto;
+  line-height: 1.35;
+}
+.water-study #meter span,
+.water-study .kicker {
+  font-size: 0.78em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #fff8e9bb;
+}
+.water-study #meter select {
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  color: var(--paper);
+  cursor: pointer;
+  border: 0;
+  padding: 0 1.28em 0 0;
+  min-width: 6.3em;
+}
+.water-study #meter select:disabled {
+  opacity: 0.5;
+}
+.water-study #meter option {
+  background: var(--night);
+  color: var(--paper);
+}
+.water-study #meter label {
+  position: relative;
+  cursor: pointer;
+  padding-block: 5px;
+  min-height: 44px;
+  align-content: center;
+}
+.water-study #meter label:hover select {
+  color: var(--sun);
+}
+.water-study #meter label::after {
+  content: '';
+  position: absolute;
+  bottom: 1.1em;
+  right: 0.21em;
+  width: 0.47em;
+  height: 0.47em;
+  border-right: 1px solid var(--sun);
+  border-bottom: 1px solid var(--sun);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.water-study #meter b {
+  min-width: 4.7em;
+  font-weight: 500;
+}
+.water-study .lab-camera b {
+  min-width: 8.4em;
+}
+.water-study .lab-copy {
+  position: absolute;
+  bottom: calc(var(--rail) + clamp(5.9em, 10.4svh, 9em));
+  left: var(--pad);
+  width: min(33vw, 28rem);
+  pointer-events: none;
+  text-shadow: 0 1px 14px #04081165;
+  isolation: isolate;
+}
+.water-study .lab-copy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -55% -28% -48%;
+  background: radial-gradient(ellipse closest-side, #01061577 28%, transparent);
+}
+.water-study .kicker {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1.05em;
+  font-size: max(11px, 0.71em);
+  color: #ffe5cc;
+}
+.water-study .kicker::after {
+  content: '';
+  height: 1px;
+  width: 2em;
+  background: var(--sun);
+}
+.water-study #step {
+  font-weight: 500;
+}
+.water-study h1 {
+  font-size: clamp(20px, min(2.5vw, 4.7svh), 40px);
+  margin: 0 0 .56em -.06em;
+}
+.water-study #explanation {
+  font:
+    500 clamp(14px, 1.015vw, 1.25rem)/1.51 Manrope,
+    Arial,
+    sans-serif;
+  text-wrap: pretty;
+  color: #fff6e8ed;
+  max-width: 28em;
+  letter-spacing: 0.008em;
+}
+.water-study footer {
+  bottom: var(--rail);
+  border-top: var(--hair);
+  padding-top: 0.69em;
+  font-size: 0.92em;
+}
+.water-study #passes {
+  gap: 2.55em;
+}
+.water-study #passes button {
+  min-width: 44px;
+  position: relative;
+  letter-spacing: 0.035em;
+  color: #fff7e8ae;
+}
+.water-study #passes [aria-pressed='true'] {
+  color: var(--paper);
+}
+.water-study #passes [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-0.69em - 1px);
+  height: 2px;
+  background: var(--sun);
+}
+.water-study #lab-play {
+  gap: 1.55em;
+}
+.water-study #lab-play #ripple {
+  font-size: inherit;
+}
+.water-study #lab-play #tide {
+  margin-left: -1em;
+}
+.water-study #lab-play #learn .symbol {
+  font-size: 1.18em;
+  color: var(--sun);
+}
+.water-study #stage.unframed :is(.brand, .lab-back, #meter, .lab-copy, footer, .lab-shade, .grip) {
+  visibility: hidden;
+}
+.water-study #stage.unframed #clear-view {
+  opacity: 0.35;
+  position: fixed;
+  top: max(2.5vh, env(safe-area-inset-top));
+  right: var(--pad);
+}
+.water-study #stage.unframed #clear-view:is(:focus-visible, :hover) {
+  opacity: 1;
+}
+.water-study #stage.comparing:has(#waterline:not([hidden])) #scene {
+  opacity: 1;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.water-study #split .cut {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: linear-gradient(transparent 10%, #fffbea 22% 73%, transparent 88%);
+  left: var(--split);
+  pointer-events: none;
+}
+.water-study #split .grip {
+  position: absolute;
+  left: var(--split);
+  top: 34%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.water-study #split .grip i {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--night);
+  text-align: center;
+  font:
+    500 25px/43px Manrope,
+    sans-serif;
+  box-shadow: 0 1px 28px #0306174d;
+}
+.water-study .grip b {
+  color: var(--paper);
+  font-weight: 500;
+  text-shadow: 0 1px 5px #0a1125;
+  font-size: 0.88em;
+  position: absolute;
+  border-radius: 22px;
+  padding: 0.58em 1.05em;
+  background: #080e19a3;
+}
+.water-study .grip b:first-child {
+  right: 64px;
+}
+.water-study .grip b:last-child {
+  left: 64px;
+}
+.water-study #compare {
+  position: absolute;
+  width: calc(100% + 44px);
+  height: 48%;
+  top: 20%;
+  left: -22px;
+  cursor: ew-resize;
+  opacity: 0;
+}
+.water-study #compare::-webkit-slider-thumb {
+  width: 44px;
+}
+.water-study #compare::-moz-range-thumb {
+  width: 44px;
+}
+.water-study #split:has(:focus-visible) i {
+  outline: 3px solid var(--accent);
+}
+.water-study #water-notes {
+  width: min(92vw, 690px);
+}
+.water-study #water-notes h2 {
+  margin: 1.5rem 0 1.05rem;
+  font-size: clamp(18px, 3.55vw, 28px);
+}
+.water-study #water-notes p {
+  margin-bottom: 1.26rem;
+  font-size: 0.97rem;
+  color: #fff8e9d9;
+  line-height: 1.55;
+}
+.water-study #water-notes strong {
+  font-weight: 500;
+  color: var(--sun);
+}
+.water-study #water-notes h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4em;
+  color: var(--sun);
+  font-weight: 500;
+}
+.water-study #reading {
+  border-top: 1px solid #ffffff30;
+  padding-top: 1.1rem;
+}
+@media (max-width: 1190px) {
+  .water-study #meter .lab-camera {
+    display: none;
+  }
+  .water-study .lab-copy {
+    width: min(40vw, 28rem);
+  }
+  .water-study #passes {
+    gap: 1.6em;
+  }
+  .water-study #lab-play {
+    gap: 1.3em;
+  }
+}
+@media (max-width: 920px), (orientation: portrait) {
+  .water-study #stage {
+    --rail: max(1.9svh, env(safe-area-inset-bottom));
+  }
+  .water-study #split .cut {
+    background: linear-gradient(transparent 14%, #fffbea 24% 59%, transparent 71%);
+  }
+  .water-study #split .grip {
+    top: 36%;
+  }
+  .water-study #meter {
+    left: var(--pad);
+    right: var(--pad);
+    transform: none;
+    top: max(9svh, calc(47px + max(2.75svh, env(safe-area-inset-top))));
+    font-size: 0.9rem;
+    gap: clamp(11px, 3vw, 2.1rem);
+    justify-content: space-between;
+  }
+  .water-study #meter > * {
+    gap: 0.16em;
+  }
+  .water-study #meter span {
+    font-size: 0.71em;
+  }
+  .water-study #meter select {
+    min-width: 5.75em;
+  }
+  .water-study #meter b {
+    min-width: 4em;
+  }
+  .water-study .lab-copy {
+    width: min(90vw, 26rem);
+  }
+  .water-study footer {
+    font-size: 0.97rem;
+    border: none;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 0;
+  }
+  .water-study #passes,
+  .water-study #lab-play {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .water-study #passes {
+    border-top: var(--hair);
+  }
+  .water-study #passes [aria-pressed='true']::before {
+    top: -1px;
+  }
+  .water-study #lab-play {
+    font-size: 0.95em;
+  }
+  .water-study .lab-copy {
+    bottom: calc(var(--rail) + 109px);
+  }
+  .water-study h1 {
+    font-size: clamp(18px, min(5.7vw, 4svh), 34px);
+  }
+  .water-study .kicker {
+    font-size: 0.7em;
+    margin-bottom: 0.9em;
+  }
+  .water-study .lab-shade {
+    background: linear-gradient(#020a16c4, transparent 27% 49%, #0509174b 62%, #030813e0 78%, #020812ee);
+  }
+}
+@media (max-width: 600px) {
+  .water-study .brand {
+    font-size: 0.95rem;
+  }
+  .water-study .lab-tools {
+    gap: 0.6em;
+  }
+  .water-study #meter {
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .water-study .lab-copy {
+    width: calc(100% - 2 * var(--pad));
+  }
+  .water-study #explanation {
+    font-size: clamp(13px, 1.72svh, 16px);
+  }
+  .water-study #lab-play #tide {
+    margin-left: 0;
+  }
+  .water-study #stage header {
+    top: max(1.55svh, env(safe-area-inset-top));
+  }
+  .water-study #meter {
+    top: calc(43px + max(1.55svh, env(safe-area-inset-top)));
+  }
+  .water-study #lab-play {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 365px) {
+  .water-study #timing {
+    display: none;
+  }
+  .water-study #passes,
+  .water-study #lab-play {
+    font-size: 0.91rem;
+  }
+  .water-study .lab-tools {
+    gap: 0.15em;
+  }
+  .water-study .brand {
+    font-size: 0.85rem;
+  }
+}
+@media (max-height: 700px) {
+  .water-study .kicker {
+    display: none;
+  }
+  .water-study .lab-copy {
+    bottom: calc(var(--rail) + 98px);
+  }
+  .water-study #explanation {
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .water-study #stage {
+    --rail: max(3px, env(safe-area-inset-bottom));
+  }
+  .water-study #stage header {
+    top: 3px;
+  }
+  .water-study #stage #meter {
+    left: 50%;
+    right: auto;
+    top: 1px;
+    gap: 17px;
+    transform: translateX(-50%);
+    font-size: 11px;
+  }
+  .water-study #meter :is(#timing, .lab-camera) {
+    display: none;
+  }
+  .water-study .brand {
+    font-size: 0.79rem;
+  }
+  .water-study .lab-tools {
+    gap: 0.45em;
+    font-size: 0.85rem;
+  }
+  .water-study #stage footer {
+    flex-direction: row;
+    border-top: var(--hair);
+    padding: 0;
+    font-size: 0.88rem;
+  }
+  .water-study #passes,
+  .water-study #lab-play {
+    width: auto;
+    gap: 1.22em;
+    border: 0;
+  }
+  .water-study #stage #passes [aria-pressed='true']::before {
+    top: -1px;
+  }
+  .water-study #stage #lab-play #ripple {
+    font-size: 0;
+    width: 38px;
+  }
+  .water-study #stage #lab-play #tide {
+    margin-left: -0.85em;
+  }
+  .water-study .lab-copy {
+    bottom: calc(var(--rail) + 58px);
+    width: 36vw;
+  }
+  .water-study #stage h1 {
+    font-size: clamp(15px, min(2.95vw, 5.35svh), 29px);
+  }
+  .water-study #stage #explanation {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .water-study .kicker {
+    display: none;
+  }
+  .water-study .lab-shade {
+    background:
+      linear-gradient(#040711b3, transparent 27% 55%, #040714b0),
+      linear-gradient(90deg, #030710ac, transparent 47%);
+  }
+}
+@media (orientation: landscape) and (max-width: 694px) {
+  .water-study #stage #meter #fps,
+  .water-study #stage #meter div:has(#fps) {
+    display: none;
+  }
+  .water-study #stage .brand {
+    font-size: 0;
+  }
+  .water-study #stage .brand img {
+    width: 26px;
+  }
+  .water-study #passes,
+  .water-study #lab-play {
+    gap: 1.04em;
+  }
+  .water-study #stage #explanation {
+    font-size: 11px;
+  }
+}
