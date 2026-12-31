@@ -6,6 +6,8 @@ Turn a 90 mm lens, separate the glass and scroll through it to an alpine lake. T
 
 An interactive camera study by Will Decker, made with [Blood](https://github.com/anomalyco/blood), [Bloodshot](https://github.com/anomalyco/bloodshot), Three.js and WebGPU.
 
+[MIT-licensed code](LICENSE) · [Model, media and branding terms](ASSETS.md) · [Third-party notices](public/credits.txt)
+
 [![Exploded view of the lens drawn from its actual profiles. The 26.3 MB master becomes 72 KB of web lens data.](proof/lens.png)](proof/Lens.md)
 
 ## How the lens fits in 72 KB
@@ -137,7 +139,8 @@ For a quick review run `npm run record -- --journey --proof`. The named frames i
 
 The film checks decode the actual MP4s into temporary folders under `.studio/qa` and measure picture, sound and frame identity. The native scanner flags dark, slow sections in these cuts. Its original failure status is preserved. Read the [review and separate motion measurements](proof/QA.md#film-checks). With libvmaf available, `node tools/check-web-video.mjs` also compares the web files against their ProRes sources. Allow several GB per check. The walkthrough recorder steps the live site at exactly 60 Hz and waits for the requested exposure. It renders the matching audio events through an offline audio context. `--proof` renders selected stills. Recording does not measure a visitor's real-time frame rate.
 
+## Licensing and credits
 
-## Credits
+You can use the original software under the [MIT License](LICENSE), including the lens extractor and real-time shaders. The KRONOS model, art, film, audio and visual identity have [separate terms](ASSETS.md). Replace those assets or obtain permission before publishing your own edition.
 
-The project includes [third-party notices](public/credits.txt) for Three.js, Manrope, Bloodshot and the Blood runtime. The alpine artwork was generated with ImageGen. The web build uses a custom reconstruction of the lens and a procedural model of the camera body.
+The project includes [third-party notices](public/credits.txt) for Three.js, fflate, Manrope, Bloodshot and the Blood runtime. The alpine artwork was generated with ImageGen. The web build uses a custom reconstruction of the lens and a procedural model of the camera body.

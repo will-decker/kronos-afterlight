@@ -10,6 +10,8 @@ mkdirSync(directory, { recursive: true })
 const sourceFiles = [
   '.gitignore',
   'README.md',
+  'LICENSE',
+  'ASSETS.md',
   'package.json',
   'package-lock.json',
   'index.html',
